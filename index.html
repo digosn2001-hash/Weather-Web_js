@@ -1,0 +1,143 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather App</title>
+
+    <link rel="stylesheet" href="./css/style.css">
+    <script src="./css/js/main.js" defer></script>
+</head>
+<body>
+
+    <main class="weather-app">
+
+        <header class="header">
+            <h1>WEATHER</h1>
+            <button id="locationBtn">📍 내 위치</button>
+        </header>
+
+        <!-- 지역 검색 -->
+        <form class="search-box" id="searchForm">
+            <input type="search" id="cityInput"
+                placeholder="지역 이름을 입력하세요"
+                aria-label="지역 이름">
+            <button type="submit">검색</button>
+        </form>
+
+        <h2 id="cityName">현재 위치</h2>
+
+        <!-- 메인 날씨 -->
+        <section class="main-weather" id="mainWeather">
+
+            <div class="temperature-info">
+                <p>현재 기온</p>
+                <h2 id="temperature">--</h2>
+                <p id="weatherDescription">날씨 확인 중</p>
+
+                <div class="temperature-range">
+                    <span>↑ 최고 <b id="maxTemp">--</b></span>
+                    <span>↓ 최저 <b id="minTemp">--</b></span>
+                </div>
+            </div>
+
+            <!-- 날씨 애니메이션 -->
+            <div id="weatherAnimation"></div>
+
+            <!-- 캐릭터 -->
+            <div id="characterScene"></div>
+
+            <!-- 캐릭터 대사 -->
+            <p id="characterMessage"></p>
+
+        </section>
+
+        <!-- 캐릭터 선택 -->
+        <section class="character-select">
+
+            <h3>나의 날씨 친구</h3>
+
+            <div class="character-list">
+
+                <button class="character-btn" data-character="boy">
+                    <span class="avatar"></span>
+                    <span>소년</span>
+                </button>
+
+                <button class="character-btn" data-character="girl">
+                    <span class="avatar"></span>
+                    <span>소녀</span>
+                </button>
+
+                <button class="character-btn" data-character="grandpa">
+                    <span class="avatar"></span>
+                    <span>할배</span>
+                </button>
+
+                <button class="character-btn" data-character="grandma">
+                    <span class="avatar"></span>
+                    <span>할매</span>
+                </button>
+
+            </div>
+
+        </section>
+
+        <!-- 상세 날씨 정보 -->
+        <section class="weather-grid">
+
+            <div class="weather-card">
+                <span class="icon">💧</span>
+                <p>습도</p>
+                <h3 id="humidity">--</h3>
+            </div>
+
+            <div class="weather-card">
+                <span class="icon">🌧️</span>
+                <p>강수량</p>
+                <h3 id="precipitation">--</h3>
+            </div>
+
+            <div class="weather-card">
+                <span class="icon">🌡️</span>
+                <p>기압</p>
+                <h3 id="pressure">--</h3>
+            </div>
+
+            <div class="weather-card">
+                <span class="icon">❄️</span>
+                <p>적설량</p>
+                <h3 id="snowDepth">--</h3>
+            </div>
+
+            <div class="weather-card">
+                <span class="icon">👁️</span>
+                <p>가시거리</p>
+                <h3 id="visibility">--</h3>
+            </div>
+
+            <div class="weather-card">
+                <span class="icon">☀️</span>
+                <p>UV 지수</p>
+                <h3 id="uvIndex">--</h3>
+            </div>
+
+            <div class="weather-card wave-card">
+                <span class="icon">🌊</span>
+                <p>파도 높이</p>
+                <h3 id="waveHeight">--</h3>
+            </div>
+
+        </section>
+
+        <footer>
+            <p id="status" role="status">
+                날씨 정보를 불러오는 중입니다.
+            </p>
+        </footer>
+
+    </main>
+
+</body>
+

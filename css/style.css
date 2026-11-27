@@ -1,0 +1,558 @@
+
+/* 기본 초기화 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f0f2f5;
+    color: #183b60;
+}
+
+button, input {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+/* 앱 전체 크기 */
+.weather-app {
+    width: 100%;
+    max-width: 500px;
+    min-height: 100vh;
+    margin: 0 auto;
+    padding: 24px 20px;
+    background: #eaf4ff;
+}
+
+/* 상단 헤더 */
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.header h1 {
+    font-size: 24px;
+    letter-spacing: 2px;
+}
+
+.header button {
+    border: none;
+    padding: 10px 12px;
+    background: white;
+    color: #468ad7;
+    border-radius: 10px;
+    font-size: 12px;
+}
+
+/* 검색창 */
+.search-box {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 20px;
+}
+
+.search-box input {
+    flex: 1;
+    min-width: 0;
+    padding: 14px;
+    border: none;
+    border-radius: 12px;
+    background: white;
+    font-size: 14px;
+}
+
+.search-box button {
+    background: #468ad7;
+    color: white;
+    border: none;
+    border-radius: 12px;
+    padding: 12px 18px;
+}
+
+#cityName {
+    font-size: 20px;
+    margin-bottom: 15px;
+}
+
+/* 메인 날씨 카드 */
+.main-weather {
+    position: relative;
+    overflow: hidden;
+    min-height: 235px;
+    padding: 25px 20px;
+    border-radius: 24px;
+    margin-bottom: 20px;
+    background: linear-gradient(135deg, #3d82d5, #76b5f5);
+    color: white;
+}
+
+.temperature-info {
+    position: relative;
+    z-index: 3;
+    width: 65%;
+}
+
+.temperature-info p {
+    font-size: 14px;
+}
+
+#temperature {
+    font-size: clamp(32px, 10vw, 50px);
+    margin: 10px 0;
+}
+
+.temperature-range {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 12px;
+    margin-top: 20px;
+    font-size: 13px;
+}
+
+/* 날씨별 배경색 */
+.main-weather.sunny {
+    background: linear-gradient(135deg, #3885d8, #91cafa);
+}
+
+.main-weather.cloudy {
+    background: linear-gradient(135deg, #60758d, #a3b5ca);
+}
+
+.main-weather.rainy {
+    background: linear-gradient(135deg, #34465e, #839dbb);
+}
+
+.main-weather.snowy {
+    background: linear-gradient(135deg, #7795b8, #b5cce3);
+}
+
+.main-weather.night {
+    background: linear-gradient(135deg, #142341, #425986);
+}
+
+/* 날씨 애니메이션 */
+#weatherAnimation {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+
+.sun, .cloud, .moon {
+    position: absolute;
+    right: 25px;
+    top: 15px;
+    font-size: 50px;
+}
+
+/* 태양 회전 */
+.sun {
+    animation: sunRotate 20s linear infinite;
+}
+
+@keyframes sunRotate {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* 구름 이동 */
+.cloud {
+    animation: cloudMove 4s ease-in-out infinite;
+}
+
+@keyframes cloudMove {
+    0%, 100% {
+        transform: translateX(-8px);
+    }
+
+    50% {
+        transform: translateX(8px);
+    }
+}
+
+/* 달 움직임 */
+.moon {
+    animation: moonMove 3s ease-in-out infinite;
+}
+
+@keyframes moonMove {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-8px);
+    }
+}
+
+/* 비 내리기 */
+.raindrop {
+    position: absolute;
+    top: -25px;
+    width: 2px;
+    height: 17px;
+    background: #c5eaff;
+    border-radius: 5px;
+    animation: rainFall 1.2s linear infinite;
+}
+
+@keyframes rainFall {
+    from {
+        transform: translate(0, 0);
+    }
+
+    to {
+        transform: translate(-25px, 290px);
+    }
+}
+
+/* 눈 내리기 */
+.snowflake {
+    position: absolute;
+    top: -20px;
+    color: white;
+    font-size: 13px;
+    animation: snowFall 4s linear infinite;
+}
+
+@keyframes snowFall {
+    from {
+        transform: translateY(0) rotate(0);
+    }
+
+    to {
+        transform: translate(20px, 280px) rotate(360deg);
+    }
+}
+
+/* 작은 캐릭터 위치 */
+#characterScene {
+    position: absolute;
+    right: 12px;
+    bottom: 25px;
+    width: 105px;
+    height: 125px;
+    z-index: 2;
+    pointer-events: none;
+}
+
+#characterScene svg {
+    width: 100%;
+    height: 100%;
+}
+
+.character-motion {
+    transform-origin: center bottom;
+    transform-box: fill-box;
+    animation: characterWalk 2.5s ease-in-out infinite alternate;
+}
+
+@keyframes characterWalk {
+    0% {
+        transform: translateX(-5px);
+    }
+
+    50% {
+        transform: translateY(-3px);
+    }
+
+    100% {
+        transform: translateX(5px);
+    }
+}
+
+/* 팔과 다리 움직임 */
+.character-limb {
+    transform-box: fill-box;
+    transform-origin: center top;
+    animation: limbSwing 0.5s infinite alternate;
+}
+
+.reverse {
+    animation-direction: alternate-reverse;
+}
+
+@keyframes limbSwing {
+    from {
+        transform: rotate(-15deg);
+    }
+
+    to {
+        transform: rotate(15deg);
+    }
+}
+
+/* 소년, 소녀 오들오들 */
+.cold.young .character-motion {
+    animation: youngShiver 0.18s linear infinite;
+}
+
+@keyframes youngShiver {
+    0%, 100% {
+        transform: translate(-1.5px, 1px);
+    }
+
+    50% {
+        transform: translate(1.5px, -1px);
+    }
+}
+
+/* 할배, 할매 후덜덜 */
+.cold.elder .character-motion {
+    animation: elderShiver 0.26s linear infinite;
+}
+
+@keyframes elderShiver {
+    0%, 100% {
+        transform: rotate(-2deg);
+    }
+
+    50% {
+        transform: rotate(2deg);
+    }
+}
+
+.cold .character-limb {
+    animation: none;
+}
+
+/* 콧물 움직임 */
+.runny-nose {
+    transform-box: fill-box;
+    transform-origin: center top;
+    animation: noseDrip 1.8s ease-in-out infinite;
+}
+
+@keyframes noseDrip {
+    0%, 100% {
+        transform: scaleY(0.65);
+    }
+
+    70% {
+        transform: scaleY(1.25);
+    }
+}
+
+/* 입김 */
+.breath {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: breathMove 2s infinite;
+}
+
+@keyframes breathMove {
+    0% {
+        opacity: 0;
+        transform: scale(0.5);
+    }
+
+    40% {
+        opacity: 0.7;
+    }
+
+    100% {
+        opacity: 0;
+        transform: translate(9px, -12px) scale(1.5);
+    }
+}
+
+/* 더운 날 땀 */
+.sweat {
+    animation: sweatDrop 1.5s infinite;
+}
+
+@keyframes sweatDrop {
+    from {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    to {
+        opacity: 0;
+        transform: translateY(14px);
+    }
+}
+
+/* 밤에 꾸벅꾸벅 */
+.night:not(.cold) .character-motion {
+    animation: sleepy 3s ease-in-out infinite;
+}
+
+@keyframes sleepy {
+    50% {
+        transform: translateY(3px) rotate(5deg);
+    }
+}
+
+/* 캐릭터 대사 */
+#characterMessage {
+    position: absolute;
+    right: 10px;
+    bottom: 9px;
+    font-size: 10px;
+    color: white;
+    z-index: 3;
+    text-align: center;
+    max-width: 120px;
+}
+
+/* 캐릭터 선택 영역 */
+.character-select {
+    background: white;
+    padding: 16px 12px;
+    border-radius: 18px;
+    margin-bottom: 18px;
+}
+
+.character-select h3 {
+    font-size: 14px;
+    margin-bottom: 12px;
+    padding-left: 4px;
+}
+
+.character-list {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 7px;
+}
+
+.character-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    min-width: 0;
+    padding: 8px 3px;
+    background: #f5f8fc;
+    border: 2px solid transparent;
+    border-radius: 12px;
+    color: #183b60;
+    font-size: 12px;
+}
+
+.character-btn .avatar {
+    display: block;
+    width: 100%;
+    max-width: 60px;
+    height: 60px;
+}
+
+.character-btn svg {
+    width: 100%;
+    height: 100%;
+}
+
+/* 선택된 캐릭터 */
+.character-btn.active {
+    background: #dcecff;
+    border-color: #468ad7;
+    color: #2463a6;
+    font-weight: bold;
+}
+
+/* 상세 날씨 정보 */
+.weather-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.weather-card {
+    min-width: 0;
+    min-height: 115px;
+    background: white;
+    padding: 18px;
+    border-radius: 18px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+}
+
+.weather-card .icon {
+    display: block;
+    font-size: 24px;
+    margin-bottom: 10px;
+}
+
+.weather-card p {
+    font-size: 13px;
+    color: #71859b;
+    margin-bottom: 8px;
+}
+
+.weather-card h3 {
+    font-size: 21px;
+    overflow-wrap: anywhere;
+}
+
+/* 파도 높이 */
+.wave-card {
+    grid-column: span 2;
+    min-height: 80px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.wave-card .icon,
+.wave-card p {
+    margin: 0;
+}
+
+.wave-card h3 {
+    margin-left: auto;
+    text-align: right;
+}
+
+/* 하단 */
+footer {
+    margin-top: 24px;
+    font-size: 12px;
+    color: #71859b;
+    text-align: center;
+}
+
+/* 작은 모바일 화면 대응 */
+@media (max-width: 375px) {
+
+    .weather-app {
+        padding: 20px 14px;
+    }
+
+    .header h1 {
+        font-size: 20px;
+    }
+
+    .weather-card {
+        padding: 14px;
+    }
+
+    .weather-card h3 {
+        font-size: 18px;
+    }
+
+    #characterScene {
+        width: 90px;
+        height: 110px;
+        right: 8px;
+    }
+
+    .temperature-range {
+        font-size: 12px;
+    }
+}
+
+/* 움직임 최소화 설정 */
+@media (prefers-reduced-motion: reduce) {
+
+    .main-weather * {
+        animation: none !important;
+    }
+}
